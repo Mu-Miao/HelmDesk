@@ -80,11 +80,12 @@ export class Scheduler {
     let timer: NodeJS.Timeout | undefined;
     let expired = false, result: any, emittedError = '', invalidFormat = false;
     let finalized=false, sourceAuditFailed=false;
+    let prepared: Awaited<ReturnType<typeof prepareWorkspace>> | undefined;
     try {
       this.store.patch(task.id, { state: 'preparing', startedAt: new Date().toISOString() });
       const verified = await this.executor.verify(task); this.store.event(task.id, 'preflight', verified);
       if (active.cancelled) return;
-      const prepared = await prepareWorkspace(task, this.store.directory);
+      prepared = await prepareWorkspace(task, this.store.directory);
       this.store.patch(task.id, { workspace: prepared.workspace, baseline: prepared.baseline, workspaceKind: prepared.workspaceKind });
       if(active.cancelled)return;
       try{materializeInputs(this.store.get(task.id),this.store.directory);}
@@ -122,7 +123,9 @@ export class Scheduler {
     } catch (error) {
       if (!active.cancelled) {
         const message = errorText(error), kind = expired ? 'timeout' : classifyFailure(message);
-        this.store.patch(task.id, { state: ['authentication', 'permission'].includes(kind) ? 'waiting_user' : 'failed', failureKind: kind, error: message, finishedAt: new Date().toISOString(), pid: undefined });
+        let changes:Task['changes'];
+        if(prepared&&this.store.get(task.id).executionRequested)try{changes=collectChanges(prepared.workspace,prepared.before,task.allowedFiles);}catch(changeError){this.store.event(task.id,'partial_changes_error',{message:errorText(changeError)});}
+        this.store.patch(task.id, { state: ['authentication', 'permission'].includes(kind) ? 'waiting_user' : 'failed', failureKind: kind, error: message, finishedAt: new Date().toISOString(), pid: undefined,...(changes?{changes}:{}) });
       }
     } finally {
       if (timer) clearTimeout(timer);

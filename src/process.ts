@@ -4,7 +4,7 @@ export interface GroupMember {pid:number;pgid:number;state:string}
 export interface GroupCleanup {status:'signalled'|'absent'|'zombies_only';members:number[]}
 export function parseProcessGroups(output:string):GroupMember[]{
   return output.split(/\r?\n/).filter(line=>line.trim()).map(line=>{
-    const match=/^\s*(\d+)\s+(\d+)\s+([A-Za-z+<>=\-]+)\s*$/.exec(line);
+    const match=/^\s*(\d+)\s+(\d+)\s+([A-Za-z?+<>=\-]+)\s*$/.exec(line);
     if(!match)throw Error(`进程快照格式无法确认（pid/pgid/stat）：${JSON.stringify(line.slice(0,120))}`);
     const pid=Number(match[1]),pgid=Number(match[2]);
     if(!Number.isSafeInteger(pid)||pid<0||!Number.isSafeInteger(pgid)||pgid<0)throw Error('进程快照编号无效');
