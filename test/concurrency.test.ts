@@ -61,6 +61,16 @@ test('completed parents still require acceptance and failed verification cannot 
   }finally{await f.close();}
 });
 
+test('timed out tasks retain allowed partial file changes for review',async()=>{
+  const f=fixture();try{
+    const task=f.scheduler.submit({...f.submission,timeoutSeconds:1});await until(()=>f.store.get(task.id).state==='running');
+    const workspace=f.store.get(task.id).workspace!;writeFileSync(join(workspace,'result.txt'),'partial result');
+    await until(()=>f.store.get(task.id).state==='failed');
+    const failed=f.store.get(task.id);assert.equal(failed.failureKind,'timeout');assert.equal(failed.acceptance,'pending');
+    assert.equal(failed.changes?.length,1);assert.equal(failed.changes?.[0]?.path,'result.txt');assert.match(failed.changes?.[0]?.diff??'',/partial result/);
+  }finally{await f.close();}
+});
+
 test('stop cancels all owned active tasks without starting queued work',async()=>{
   const f=fixture();try{
     const a=f.scheduler.submit(f.submission),b=f.scheduler.submit(f.submission),c=f.scheduler.submit(f.submission);await until(()=>f.executor.started===2);f.scheduler.stop();await until(()=>f.scheduler.queue().active===0);
