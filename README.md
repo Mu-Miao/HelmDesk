@@ -6,7 +6,7 @@
 
 HelmDesk（领航台）是本机 CLI Agent 协作工作台：Codex 明确任务范围、独立验证并决定验收，Qoder 在独立工作区执行。你可以检查它改了什么、验证了什么，以及是否接受这次交付；验收不会自动写回原项目。
 
-**[下载 Mac 应用](https://github.com/Mu-Miao/HelmDesk/releases/tag/v0.1.0-macos-preview.7) · [完成第一次任务](docs/quickstart.md) · [获取免费官方 Skill](https://www.agensi.io/skills/helmdesk-workflow-delegate-verify-review)**
+**[下载 Mac 应用](https://github.com/Mu-Miao/HelmDesk/releases/tag/v0.1.0-macos-preview.8) · [完成第一次任务](docs/quickstart.md) · [获取免费官方 Skill](https://www.agensi.io/skills/helmdesk-workflow-delegate-verify-review)**
 
 HelmDesk turns delegated AI tasks into deliveries you can inspect, verify, and accept. Codex coordinates and reviews; Qoder executes in a separate workspace. **[English guide](README.en.md)**
 
@@ -22,14 +22,16 @@ HelmDesk turns delegated AI tasks into deliveries you can inspect, verify, and a
 
 ## 下载 Mac 应用
 
-**[下载 Apple Silicon DMG](https://github.com/Mu-Miao/HelmDesk/releases/download/v0.1.0-macos-preview.7/HelmDesk-0.1.0-macos-arm64-local-unsigned.dmg)** · [预发布说明、ZIP 与 SHA256](https://github.com/Mu-Miao/HelmDesk/releases/tag/v0.1.0-macos-preview.7)
+**[下载 Apple Silicon DMG](https://github.com/Mu-Miao/HelmDesk/releases/download/v0.1.0-macos-preview.8/HelmDesk-0.1.0-macos-arm64-local-unsigned.dmg)** · [预发布说明、ZIP 与 SHA256](https://github.com/Mu-Miao/HelmDesk/releases/tag/v0.1.0-macos-preview.8)
 
 > **未正式签名、未公证的预发布版。** 应用仅包含 ad-hoc 本地签名，没有 Developer ID 开发者签名，也未经过 Apple 公证；DMG 本身未签名。macOS 可能阻止首次打开。本版本适合了解这些限制的用户试用，不代表已通过 Gatekeeper 分发验证。
 
 <details>
 <summary>当前预发布版本与已验证范围</summary>
 
-本次 **preview.7（应用构建号 7）** 修复 Qoder 文件任务的执行引导：启动时明确工作副本、实际工具、可写范围和宿主验证责任，避免寻找不存在的 Bash；只读探索过久时提示推进或报告阻塞。没有放开 Shell、增加轮数或切换模型。真实内置 `Qwen3.8-Flash / xhigh` 在 18 轮上限内用 6 轮完成 Edit / Write，宿主独立验证的 7 项测试通过；这是文件修改链路验证，不保证所有复杂任务都能在同样轮数内完成。
+本次 **preview.8（应用构建号 8）** 将 Qoder Agent SDK 升到 1.0.61，使用新版会话协议，修复 Qoder CN 更新后文件任务启动时报 `sdk_worker_removed` 的问题。升级应用时复用原数据目录，可继续使用已有任务记录和已保存的模型。
+
+历史版本 **preview.7（应用构建号 7）** 修复 Qoder 文件任务的执行引导：启动时明确工作副本、实际工具、可写范围和宿主验证责任，避免寻找不存在的 Bash；只读探索过久时提示推进或报告阻塞。没有放开 Shell、增加轮数或切换模型。真实内置 `Qwen3.8-Flash / xhigh` 在 18 轮上限内用 6 轮完成 Edit / Write，宿主独立验证的 7 项测试通过；这是文件修改链路验证，不保证所有复杂任务都能在同样轮数内完成。
 
 保留 **CLI 安装管理**。在工具来源、底栏、执行端菜单或设置中打开“CLI 安装”：先检测 Homebrew，没有时引导自行前往官网安装；就绪后可多选 Qoder CN、Antigravity、Ollama、ZCode，依次安装并查看日志、取消或重新检测。已有安装和模型默认值保留，不自动登录、启动 Ollama 服务或下载模型。详见 [CLI 安装说明](docs/cli-installation.md)。
 
@@ -208,7 +210,7 @@ npm run build
 
 自动测试使用本地替身、假数据和临时目录，不调用真实模型。部分测试需要宿主权限以监听 loopback 或检查 macOS 沙箱。`.npmrc` 禁止依赖安装脚本；`private: true` 防止误发布到 npm。
 
-本次发布的验证范围包含 Node **309 项**、Swift **29 项**测试、类型检查、生产构建和分发包审计。Gemini High 的共享 Skill、只读加法与 Context7 调用已有真实网关记录和独立验收，两个执行器的原有默认模型保持不变。包签名完整性、DMG 只读挂载、ZIP 解压验包及打包版 MCP 握手另行核对；这些检查不代表 Developer ID 签名、公证、异机兼容或第三方依赖实现审计。远端 CI 状态以 [GitHub Actions](https://github.com/Mu-Miao/HelmDesk/actions) 为准。
+本地验证覆盖 Node 和 Swift 测试、类型检查、生产构建和分发包审计。本次兼容性修复的真实文件任务结果见发布说明。包签名完整性检查与 Developer ID 签名、Apple 公证及异机兼容是不同验证。远端 CI 状态以 [GitHub Actions](https://github.com/Mu-Miao/HelmDesk/actions) 为准。
 
 | 文档 | 内容 |
 | --- | --- |

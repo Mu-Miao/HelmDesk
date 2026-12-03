@@ -4,9 +4,11 @@ SwiftUI / WKWebView 保留现有看板，任务、验证、验收、用量和历
 
 ## 构建与安装
 
-预构建版本见 [Mac 预发布](https://github.com/Mu-Miao/HelmDesk/releases/tag/v0.1.0-macos-preview.7)。下载 arm64 DMG，打开后将 `HelmDesk.app` 拖到 Applications，再从应用目录启动；ZIP 可直接解压得到同一应用。预构建包内置 Node 和依赖，不需要安装源码工具链。校验值见 Release 附件 `SHA256SUMS`。
+预构建版本见 [Mac 预发布](https://github.com/Mu-Miao/HelmDesk/releases/tag/v0.1.0-macos-preview.8)。下载 arm64 DMG，打开后将 `HelmDesk.app` 拖到 Applications，再从应用目录启动；ZIP 可直接解压得到同一应用。预构建包内置 Node 和依赖，不需要安装源码工具链。校验值见 Release 附件 `SHA256SUMS`。
 
 **此预发布没有 Developer ID 正式签名或 Apple 公证。** 应用仅有 ad-hoc 本地签名，DMG 本身未签名，macOS 可能阻止首次打开；不能把本地签名完整性检查当作 Gatekeeper 信任或公证通过。正式签名公证仍待办。
+
+preview.8 的应用构建号为 8，使用 Qoder Agent SDK 1.0.61 和新版会话协议，修复近期 Qoder CN 更新导致的 `sdk_worker_removed` 启动错误。安装包继续使用本机已安装的 Qoder 和现有登录态。
 
 preview.7 的应用构建号为 7，修复 Qoder 文件任务的工具与工作区引导，保留 [CLI 安装管理](cli-installation.md)，保留「领航针」图标、ZCode、Antigravity、共享 Skills 快照与只读 MCP，以及自定义供应商模型接入。执行端菜单和设置中的“CLI 安装”先检测 Homebrew；缺失时由用户自行按官网说明安装，之后可选择所需 CLI。已有 CLI 会跳过，登录和模型权限单独确认。共享默认值和来源仍在当前数据目录的 `sharing.json` 中配置，见 [辅助执行器说明](antigravity.md)；个人配置不包含在下载包中，更新不替换已保存的模型偏好。
 
