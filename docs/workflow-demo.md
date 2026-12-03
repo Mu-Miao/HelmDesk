@@ -40,7 +40,7 @@ dec3b553fd41f049cc87f5a12dd064013668672aa10d9881c1a8e073edf15330
 
 ## 快速入口
 
-- [下载 Apple Silicon Mac 预发布版](https://github.com/Mu-Miao/HelmDesk/releases/tag/v0.1.0-macos-preview.7)
+- [下载 Apple Silicon Mac 预发布版](https://github.com/Mu-Miao/HelmDesk/releases/tag/v0.1.0-macos-preview.8)
 - [第一次任务教程](quickstart.md)
 - [免费官方 Skill](https://www.agensi.io/skills/helmdesk-workflow-delegate-verify-review)
 - [完整实践文章](https://blog.mashutaba.best/post/helmdesk-delegate-verify-review)

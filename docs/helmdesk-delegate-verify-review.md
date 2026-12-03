@@ -10,7 +10,7 @@ tags: [HelmDesk, Codex, Qoder, MCP, AI协作]
 
 HelmDesk（领航台）把这段过程留在本机工作台。Codex 负责明确范围、独立验证和验收，Qoder 在独立工作区执行，HelmDesk 保存任务、差异和证据。**执行完成、验证通过、验收接受是三个分别记录的状态。**
 
-[下载 Mac 应用](https://github.com/Mu-Miao/HelmDesk/releases/tag/v0.1.0-macos-preview.7) · [第一次任务教程](https://github.com/Mu-Miao/HelmDesk/blob/main/docs/quickstart.md) · [免费官方 Skill](https://www.agensi.io/skills/helmdesk-workflow-delegate-verify-review)
+[下载 Mac 应用](https://github.com/Mu-Miao/HelmDesk/releases/tag/v0.1.0-macos-preview.8) · [第一次任务教程](https://github.com/Mu-Miao/HelmDesk/blob/main/docs/quickstart.md) · [免费官方 Skill](https://www.agensi.io/skills/helmdesk-workflow-delegate-verify-review)
 
 ![真实任务的执行状态、单文件差异和验收结果](https://raw.githubusercontent.com/Mu-Miao/HelmDesk/main/docs/media/workflow-review.jpg)
 

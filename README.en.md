@@ -4,7 +4,7 @@
 
 HelmDesk is a local CLI agent workbench for macOS. Codex defines a scoped task, Qoder executes in a separate workspace, and the host independently checks the delivered files before recording acceptance. The workbench keeps task history, diffs, verification, acceptance, and reported usage together.
 
-**[Download for Mac](https://github.com/Mu-Miao/HelmDesk/releases/tag/v0.1.0-macos-preview.7) · [Run your first task](docs/quickstart.md) · [Get the free official Skill](https://www.agensi.io/skills/helmdesk-workflow-delegate-verify-review)**
+**[Download for Mac](https://github.com/Mu-Miao/HelmDesk/releases/tag/v0.1.0-macos-preview.8) · [Run your first task](docs/quickstart.md) · [Get the free official Skill](https://www.agensi.io/skills/helmdesk-workflow-delegate-verify-review)**
 
 [中文说明](README.md)
 
@@ -13,6 +13,8 @@ HelmDesk is a local CLI agent workbench for macOS. Codex defines a scoped task, 
 [Watch the 55-second workflow demo](https://github.com/Mu-Miao/HelmDesk/releases/download/v0.1.0-macos-preview.7/helmdesk-workflow-demo.mp4) · [Evidence and scope](docs/workflow-demo.md)
 
 This is an edited screenshot replay of a real task completed, independently verified, and accepted on November 5, 2026. It is not a continuous screen recording. Zero reported usage does not prove a free model call.
+
+Mac preview.8 uses Qoder Agent SDK 1.0.61 and restores file-task startup with the updated Qoder CN runtime. Reuse your existing HelmDesk data directory to keep task history and saved model preferences.
 
 ## Start here
 
