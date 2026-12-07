@@ -32,7 +32,7 @@ test('fresh OS inspection selects only an owned detached group and handles an ab
 });
 
 test('OS process snapshots require complete parseable pid/group/state rows',()=>{
-  assert.deepEqual(parseProcessGroups(' 12 12 Z+\n 13 12 S\n'),[{pid:12,pgid:12,state:'Z+'},{pid:13,pgid:12,state:'S'}]);
+  assert.deepEqual(parseProcessGroups(' 12 12 Z+\n 13 12 S\n 45713 45707 ?E\n'),[{pid:12,pgid:12,state:'Z+'},{pid:13,pgid:12,state:'S'},{pid:45713,pgid:45707,state:'?E'}]);
   for(const text of ['permission denied','12 12','12 nan Z','999999999999999999999 12 Z'])assert.throws(()=>parseProcessGroups(text));
 });
 
